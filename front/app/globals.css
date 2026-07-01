@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Selection style */
+::selection {
+  background: rgba(99, 102, 241, 0.15);
+  color: #4f46e5;
+}
+
+/* Decorative SVG Node Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    r: 6px;
+    filter: drop-shadow(0 0 2px rgba(99, 102, 241, 0.6));
+    opacity: 0.8;
+  }
+  50% {
+    r: 9px;
+    filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.9));
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlowLarge {
+  0%, 100% {
+    r: 10px;
+    filter: drop-shadow(0 0 3px rgba(124, 58, 237, 0.6));
+    opacity: 0.8;
+  }
+  50% {
+    r: 13px;
+    filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.9));
+    opacity: 1;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes floatDecoration {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s infinite ease-in-out;
+}
+
+.animate-pulse-glow-large {
+  animation: pulseGlowLarge 5s infinite ease-in-out;
+}
+
+.animate-dash-connection {
+  stroke-dasharray: 8 4;
+  animation: dash 3s linear infinite;
+}
+
+.animate-float-dec {
+  animation: floatDecoration 6s infinite ease-in-out;
+}
+
+/* Grid Backdrop Helper */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+}
+

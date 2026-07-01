@@ -1,0 +1,15 @@
+{
+  "name": "cilab-web",
+  "version": "1.0.0",
+  "scripts": {
+    "install-all": "cd back && npm install && cd ../front && npm install",
+    "dev:backend": "cd back && npx nodemon server.js",
+    "dev:frontend": "cd front && npm run dev",
+    "dev": "npx concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "cd front && npm run build",
+    "start": "npx concurrently \"cd back && node server.js\" \"cd front && npm start\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
